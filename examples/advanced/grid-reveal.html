@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grid reveal, plain GSAP stagger</title>
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #101820; }
+  .tile { position: absolute; background: #24414d; border: 3px solid #5ad1c4; box-sizing: border-box; }
+</style>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+</head>
+<body>
+<script type="module">
+  import {grid, safeRect} from '../lib/layout.mjs';
+
+  const fps = 30;
+  const cells = grid(safeRect(1920, 1080), 4, 3, 20);
+  const tiles = cells.map((cell) => {
+    const tile = document.body.appendChild(document.createElement('div'));
+    tile.className = 'tile';
+    Object.assign(tile.style, {left: `${cell.x}px`, top: `${cell.y}px`, width: `${cell.width}px`, height: `${cell.height}px`});
+    return tile;
+  });
+  const tl = gsap.timeline({paused: true});
+  // Same numbers as the "tiles" cue in landscape.cues.json, in seconds.
+  tl.fromTo(tiles, {opacity: 0, scale: 0.86}, {
+    opacity: 1,
+    scale: 1,
+    duration: 14 / fps,
+    ease: 'power3.out',
+    stagger: {amount: 18 / fps, grid: [3, 4], from: 'center'},
+  }, 10 / fps);
+
+  window.composition = {width: 1920, height: 1080, fps, durationInFrames: 60, seek: (frame) => { tl.seek(frame / fps); }};
+</script>
+</body>
+</html>

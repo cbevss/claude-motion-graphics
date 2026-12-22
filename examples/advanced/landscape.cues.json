@@ -1,0 +1,14 @@
+{
+  "fps": 30,
+  "durationInFrames": 150,
+  "rules": {"wordsPerSecond": 3, "readPasses": 1, "maxMovingGroups": 2},
+  "cues": [
+    {"id": "headline", "at": 4, "duration": 14, "ease": "power3.out", "text": "Four ridges, one season"},
+    {"id": "tiles", "group": "grid", "at": "<6", "duration": 14, "ease": "power3.out", "count": 12, "stagger": {"amount": 18, "grid": [3, 4], "from": "center"}},
+    {"id": "focus", "group": "grid", "kind": "emphasis", "at": ">+=12", "duration": 14, "ease": "power2.inOut"},
+    {"id": "stat", "group": "stat", "at": "<8", "duration": 14, "ease": "power3.out", "text": "64 km restored in 2025"},
+    {"id": "stat-out", "group": "stat", "kind": "exit", "at": 126, "duration": 9, "ease": "power2.in"},
+    {"id": "tiles-out", "group": "grid", "kind": "exit", "at": ">-3", "duration": 10, "ease": "power2.in", "count": 12, "stagger": {"amount": 6, "grid": [3, 4], "from": "edges"}},
+    {"id": "headline-out", "group": "headline", "kind": "exit", "at": "<6", "duration": 9, "ease": "power2.in"}
+  ]
+}

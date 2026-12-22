@@ -1,0 +1,63 @@
+{
+  "fps": 30,
+  "durationInFrames": 120,
+  "lastMovingFrame": 118,
+  "cues": [
+    {
+      "id": "heading",
+      "kind": "enter",
+      "group": "heading",
+      "start": 4,
+      "duration": 12,
+      "delays": [
+        0
+      ],
+      "end": 16,
+      "text": "Trail kilometres restored",
+      "ease": "power3.out"
+    },
+    {
+      "id": "bars",
+      "kind": "enter",
+      "group": "data",
+      "start": 12,
+      "duration": 24,
+      "delays": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "end": 51,
+      "text": null,
+      "ease": "power3.out"
+    },
+    {
+      "id": "total",
+      "kind": "emphasis",
+      "group": "data",
+      "start": 12,
+      "duration": 39,
+      "delays": [
+        0
+      ],
+      "end": 51,
+      "text": null,
+      "ease": "power2.out"
+    },
+    {
+      "id": "all-out",
+      "kind": "exit",
+      "group": "*",
+      "start": 108,
+      "duration": 10,
+      "delays": [
+        0
+      ],
+      "end": 118,
+      "text": null,
+      "ease": "power2.in"
+    }
+  ],
+  "problems": []
+}

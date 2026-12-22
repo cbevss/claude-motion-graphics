@@ -1,0 +1,86 @@
+{
+  "fps": 30,
+  "durationInFrames": 150,
+  "lastMovingFrame": 144,
+  "cues": [
+    {
+      "id": "plate",
+      "kind": "enter",
+      "group": "plate",
+      "start": 6,
+      "duration": 12,
+      "delays": [
+        0
+      ],
+      "end": 18,
+      "text": null,
+      "ease": "power3.out"
+    },
+    {
+      "id": "name",
+      "kind": "enter",
+      "group": "type",
+      "start": 10,
+      "duration": 14,
+      "delays": [
+        0
+      ],
+      "end": 24,
+      "text": "Mara Ellison",
+      "ease": "power3.out"
+    },
+    {
+      "id": "role",
+      "kind": "enter",
+      "group": "type",
+      "start": 14,
+      "duration": 14,
+      "delays": [
+        0
+      ],
+      "end": 28,
+      "text": "Lead Surveyor",
+      "ease": "power3.out"
+    },
+    {
+      "id": "role-out",
+      "kind": "exit",
+      "group": "type",
+      "start": 126,
+      "duration": 9,
+      "delays": [
+        0
+      ],
+      "end": 135,
+      "text": null,
+      "ease": "power2.in"
+    },
+    {
+      "id": "name-out",
+      "kind": "exit",
+      "group": "type",
+      "start": 129,
+      "duration": 9,
+      "delays": [
+        0
+      ],
+      "end": 138,
+      "text": null,
+      "ease": "power2.in"
+    },
+    {
+      "id": "plate-out",
+      "kind": "exit",
+      "group": "plate",
+      "start": 134,
+      "duration": 10,
+      "delays": [
+        0
+      ],
+      "end": 144,
+      "text": null,
+      "ease": "power2.in"
+    }
+  ],
+  "problems": []
+}

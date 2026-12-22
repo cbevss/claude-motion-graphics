@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lower third, plain GSAP</title>
+<style>
+  @font-face { font-family: InterLocal; font-weight: 400; src: url(../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: InterLocal; font-weight: 800; src: url(../node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2) format('woff2'); }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; font-family: InterLocal; }
+  body.backdrop { background: radial-gradient(120% 90% at 70% 20%, #3d5a6c 0%, #22333f 45%, #101820 100%); }
+  #third { position: absolute; left: 96px; bottom: 54px; display: flex; }
+  #bar { width: 12px; background: #ff7a3d; transform-origin: bottom; }
+  #plate { background: rgba(11, 16, 22, 0.88); padding: 22px 48px 24px 32px; }
+  .mask { overflow: hidden; }
+  #name { font-size: 68px; font-weight: 800; color: #f4f1ea; line-height: 1.2; }
+  #role { font-size: 40px; font-weight: 400; color: #aab4bd; line-height: 1.3; }
+</style>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+</head>
+<body class="backdrop">
+  <div id="third">
+    <div id="bar"></div>
+    <div id="plate">
+      <div class="mask"><div id="name">Mara Ellison</div></div>
+      <div class="mask"><div id="role">Lead Surveyor</div></div>
+    </div>
+  </div>
+<script type="module">
+  // Timing comes from the same resolved cue sheet the Remotion version imports.
+  const resolved = await (await fetch('./cues.resolved.json')).json();
+  const {fps} = resolved;
+  const cue = Object.fromEntries(resolved.cues.map((c) => [c.id, c]));
+  const tl = gsap.timeline({paused: true});
+
+  const add = (id, target, from, to) => {
+    const c = cue[id];
+    tl.fromTo(target, from, {
+      ...to,
+      duration: c.duration / fps,
+      ease: c.ease,
+      // Without this an exit tween applies its "from" state at build time.
+      immediateRender: c.kind !== 'exit',
+    }, c.start / fps);
+  };
+  add('plate', '#bar', {scaleY: 0}, {scaleY: 1});
+  add('plate', '#plate', {clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)'});
+  add('name', '#name', {yPercent: 105}, {yPercent: 0});
+  add('role', '#role', {yPercent: 105}, {yPercent: 0});
+  add('role-out', '#role', {yPercent: 0}, {yPercent: 105});
+  add('name-out', '#name', {yPercent: 0}, {yPercent: 105});
+  add('plate-out', '#bar', {scaleY: 1}, {scaleY: 0});
+  add('plate-out', '#plate', {clipPath: 'inset(0 0% 0 0)'}, {clipPath: 'inset(0 100% 0 0)'});
+
+  window.composition = {
+    width: 1920,
+    height: 1080,
+    fps,
+    durationInFrames: resolved.durationInFrames,
+    ready: document.fonts.load('800 68px InterLocal').then(() => document.fonts.load('400 40px InterLocal')),
+    seek: (frame) => { tl.seek(frame / fps); },
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Motion cue sheet, the input of scripts/choreography.py schedule",
+  "type": "object",
+  "required": ["fps", "durationInFrames", "cues"],
+  "additionalProperties": false,
+  "properties": {
+    "fps": {"type": "number", "exclusiveMinimum": 0},
+    "durationInFrames": {"type": "integer", "minimum": 1},
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "wordsPerSecond": {"type": "number", "exclusiveMinimum": 0, "description": "Reading rate; default 3"},
+        "readPasses": {"type": "number", "exclusiveMinimum": 0, "description": "Times each text must be readable; use 2 for lower thirds"},
+        "maxMovingGroups": {"type": "integer", "minimum": 1, "description": "Groups allowed to move in the same frame; default 2"}
+      }
+    },
+    "cues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "duration"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "group": {"type": "string", "description": "Things that read as one object; pairs entrances with exits. * on an exit means every group"},
+          "kind": {"enum": ["enter", "exit", "emphasis"]},
+          "at": {"type": ["number", "string", "null"], "description": "Frame, or a GSAP position string such as <4, >-2, +=10"},
+          "duration": {"type": "number", "minimum": 0, "description": "Frames for one item"},
+          "count": {"type": "integer", "minimum": 1},
+          "ease": {"type": "string", "description": "none, sine or power1..power4 with .in, .out or .inOut"},
+          "text": {"type": "string", "description": "Words the viewer has to read; enables the hold-time check"},
+          "stagger": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "each": {"type": "number", "minimum": 0},
+              "amount": {"type": "number", "minimum": 0},
+              "from": {"type": ["string", "integer"]},
+              "grid": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2},
+              "axis": {"enum": ["x", "y", null]},
+              "ease": {"type": "string"},
+              "seed": {"type": "integer"}
+            },
+            "oneOf": [{"required": ["each"]}, {"required": ["amount"]}]
+          }
+        }
+      }
+    }
+  }
+}

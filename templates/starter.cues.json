@@ -1,0 +1,12 @@
+{
+  "fps": 30,
+  "durationInFrames": 150,
+  "rules": {"wordsPerSecond": 3, "readPasses": 1, "maxMovingGroups": 2},
+  "cues": [
+    {"id": "background", "group": "bed", "at": 0, "duration": 12, "ease": "power2.out"},
+    {"id": "headline", "group": "headline", "at": "<6", "duration": 15, "ease": "power3.out", "text": "Replace with your headline"},
+    {"id": "items", "group": "items", "at": ">-4", "duration": 12, "ease": "power3.out", "count": 6, "stagger": {"amount": 15, "grid": [2, 3], "from": "start"}},
+    {"id": "items-out", "group": "items", "kind": "exit", "at": 126, "duration": 8, "ease": "power2.in"},
+    {"id": "headline-out", "group": "headline", "kind": "exit", "at": "<5", "duration": 10, "ease": "power2.in"}
+  ]
+}

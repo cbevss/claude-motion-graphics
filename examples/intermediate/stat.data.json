@@ -1,0 +1,11 @@
+{
+  "heading": "Trail kilometres restored",
+  "unit": "km",
+  "locale": "en-GB",
+  "series": [
+    {"label": "2022", "value": 18},
+    {"label": "2023", "value": 31},
+    {"label": "2024", "value": 47},
+    {"label": "2025", "value": 64}
+  ]
+}

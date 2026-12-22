@@ -1,0 +1,11 @@
+{
+  "heading": "Volunteer days logged",
+  "unit": "days",
+  "locale": "en-GB",
+  "series": [
+    {"label": "Spring", "value": 410},
+    {"label": "Summer", "value": 1260},
+    {"label": "Autumn", "value": 870},
+    {"label": "Winter", "value": 190}
+  ]
+}

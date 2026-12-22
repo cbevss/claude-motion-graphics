@@ -1,0 +1,13 @@
+{
+  "fps": 30,
+  "durationInFrames": 150,
+  "rules": {"wordsPerSecond": 3, "readPasses": 2, "maxMovingGroups": 2},
+  "cues": [
+    {"id": "plate", "group": "plate", "at": 6, "duration": 12, "ease": "power3.out"},
+    {"id": "name", "group": "type", "at": "<4", "duration": 14, "ease": "power3.out", "text": "Mara Ellison"},
+    {"id": "role", "group": "type", "at": "<4", "duration": 14, "ease": "power3.out", "text": "Lead Surveyor"},
+    {"id": "role-out", "group": "type", "kind": "exit", "at": 126, "duration": 9, "ease": "power2.in"},
+    {"id": "name-out", "group": "type", "kind": "exit", "at": "<3", "duration": 9, "ease": "power2.in"},
+    {"id": "plate-out", "group": "plate", "kind": "exit", "at": "<5", "duration": 10, "ease": "power2.in"}
+  ]
+}

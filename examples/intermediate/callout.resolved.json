@@ -1,0 +1,86 @@
+{
+  "fps": 30,
+  "durationInFrames": 120,
+  "lastMovingFrame": 116,
+  "cues": [
+    {
+      "id": "ring",
+      "kind": "enter",
+      "group": "marker",
+      "start": 8,
+      "duration": 10,
+      "delays": [
+        0
+      ],
+      "end": 18,
+      "text": null,
+      "ease": "power3.out"
+    },
+    {
+      "id": "leader",
+      "kind": "enter",
+      "group": "marker",
+      "start": 16,
+      "duration": 14,
+      "delays": [
+        0
+      ],
+      "end": 30,
+      "text": null,
+      "ease": "power2.inOut"
+    },
+    {
+      "id": "title",
+      "kind": "enter",
+      "group": "label",
+      "start": 26,
+      "duration": 12,
+      "delays": [
+        0
+      ],
+      "end": 38,
+      "text": "Sealed gimbal",
+      "ease": "power3.out"
+    },
+    {
+      "id": "detail",
+      "kind": "enter",
+      "group": "label",
+      "start": 30,
+      "duration": 12,
+      "delays": [
+        0
+      ],
+      "end": 42,
+      "text": "Rated for driving rain",
+      "ease": "power3.out"
+    },
+    {
+      "id": "label-out",
+      "kind": "exit",
+      "group": "label",
+      "start": 102,
+      "duration": 8,
+      "delays": [
+        0
+      ],
+      "end": 110,
+      "text": null,
+      "ease": "power2.in"
+    },
+    {
+      "id": "leader-out",
+      "kind": "exit",
+      "group": "marker",
+      "start": 106,
+      "duration": 10,
+      "delays": [
+        0
+      ],
+      "end": 116,
+      "text": null,
+      "ease": "power2.in"
+    }
+  ],
+  "problems": []
+}

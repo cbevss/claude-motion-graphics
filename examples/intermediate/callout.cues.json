@@ -1,0 +1,13 @@
+{
+  "fps": 30,
+  "durationInFrames": 120,
+  "rules": {"wordsPerSecond": 3, "readPasses": 1},
+  "cues": [
+    {"id": "ring", "group": "marker", "at": 8, "duration": 10, "ease": "power3.out"},
+    {"id": "leader", "group": "marker", "at": ">-2", "duration": 14, "ease": "power2.inOut"},
+    {"id": "title", "group": "label", "at": ">-4", "duration": 12, "ease": "power3.out", "text": "Sealed gimbal"},
+    {"id": "detail", "group": "label", "at": "<4", "duration": 12, "ease": "power3.out", "text": "Rated for driving rain"},
+    {"id": "label-out", "group": "label", "kind": "exit", "at": 102, "duration": 8, "ease": "power2.in"},
+    {"id": "leader-out", "group": "marker", "kind": "exit", "at": "<4", "duration": 10, "ease": "power2.in"}
+  ]
+}

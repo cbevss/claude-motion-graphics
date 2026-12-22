@@ -1,0 +1,121 @@
+{
+  "fps": 30,
+  "durationInFrames": 150,
+  "lastMovingFrame": 148,
+  "cues": [
+    {
+      "id": "headline",
+      "kind": "enter",
+      "group": "headline",
+      "start": 4,
+      "duration": 14,
+      "delays": [
+        0
+      ],
+      "end": 18,
+      "text": "Four ridges, one season",
+      "ease": "power3.out"
+    },
+    {
+      "id": "tiles",
+      "kind": "enter",
+      "group": "grid",
+      "start": 10,
+      "duration": 14,
+      "delays": [
+        18,
+        14,
+        18,
+        9,
+        0,
+        9,
+        9,
+        0,
+        9,
+        18,
+        14,
+        18
+      ],
+      "end": 42,
+      "text": null,
+      "ease": "power3.out"
+    },
+    {
+      "id": "focus",
+      "kind": "emphasis",
+      "group": "grid",
+      "start": 54,
+      "duration": 14,
+      "delays": [
+        0
+      ],
+      "end": 68,
+      "text": null,
+      "ease": "power2.inOut"
+    },
+    {
+      "id": "stat",
+      "kind": "enter",
+      "group": "stat",
+      "start": 62,
+      "duration": 14,
+      "delays": [
+        0
+      ],
+      "end": 76,
+      "text": "64 km restored in 2025",
+      "ease": "power3.out"
+    },
+    {
+      "id": "stat-out",
+      "kind": "exit",
+      "group": "stat",
+      "start": 126,
+      "duration": 9,
+      "delays": [
+        0
+      ],
+      "end": 135,
+      "text": null,
+      "ease": "power2.in"
+    },
+    {
+      "id": "tiles-out",
+      "kind": "exit",
+      "group": "grid",
+      "start": 132,
+      "duration": 10,
+      "delays": [
+        0,
+        1,
+        0,
+        3,
+        6,
+        3,
+        3,
+        6,
+        3,
+        0,
+        1,
+        0
+      ],
+      "end": 148,
+      "text": null,
+      "ease": "power2.in"
+    },
+    {
+      "id": "headline-out",
+      "kind": "exit",
+      "group": "headline",
+      "start": 138,
+      "duration": 9,
+      "delays": [
+        0
+      ],
+      "end": 147,
+      "text": null,
+      "ease": "power2.in"
+    }
+  ],
+  "problems": []
+}

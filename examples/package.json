@@ -1,0 +1,20 @@
+{
+  "name": "motion-graphics-examples",
+  "private": true,
+  "type": "module",
+  "description": "Remotion and GSAP examples for the motion-graphics skill",
+  "scripts": {
+    "studio": "remotion studio remotion/index.jsx"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.2",
+    "@remotion/cli": "4.0.551",
+    "@remotion/fonts": "4.0.551",
+    "@remotion/gsap": "4.0.551",
+    "gsap": "3.15.1",
+    "playwright-core": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  }
+}
